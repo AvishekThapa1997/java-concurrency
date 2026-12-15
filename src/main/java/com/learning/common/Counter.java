@@ -9,11 +9,14 @@ public class Counter {
 	}
 
 	public synchronized int getCount() {
+
 		return count;
 	}
 
-	public synchronized void synchronizeIncrement() {
-		count++;
+	public void synchronizeIncrement() {
+		synchronized (this) {
+			count++;
+		}
 	}
 
 }
